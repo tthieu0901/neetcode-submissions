@@ -1,0 +1,25 @@
+class Solution:
+    def mincostTickets(self, days: List[int], costs: List[int]) -> int:
+        daySet = set(days)
+        maxDay = max(days)
+        memo = [None] * (maxDay + 1)
+
+        def pay(cur_day):
+            if cur_day > maxDay:
+                return 0
+
+            if cur_day not in daySet:
+                return pay(cur_day + 1)
+
+            if memo[cur_day] != None:
+                return memo[cur_day]
+            
+            memo[cur_day] = min(
+                costs[0] + pay(cur_day + 1),
+                costs[1] + pay(cur_day + 7),
+                costs[2] + pay(cur_day + 30)
+            )
+
+            return memo[cur_day]
+
+        return pay(days[0])
